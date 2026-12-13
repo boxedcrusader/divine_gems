@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import Crest from "./Crest";
+import DemoBanner from "./DemoBanner";
+import { school } from "../school";
 
 const links = [
   { to: "/", label: "Home" },
@@ -20,20 +23,17 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="on-maroon sticky top-0 z-50 bg-maroon text-cream border-b-4 border-b-yellow-200" aria-label="Main">
-      <div className="flex items-center justify-between px-4 sm:px-6 md:px-8 h-20 gap-12 md:gap-20">
-        <Link to="/" className="inline-flex items-center">
-          <img
-            src="/logo.jpg"
-            alt="Divine Gems School home"
-            width="493"
-            height="652"
-            className="h-16 md:h-20 w-auto object-contain rounded-xl"
-          />
+    <>
+    <DemoBanner />
+    <nav className="on-maroon sticky top-0 z-50 bg-maroon text-cream border-b-2 border-b-yellow-200" aria-label="Main">
+      <div className="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 h-20 gap-12">
+        <Link to="/" className="inline-flex items-center gap-3" aria-label={`${school.name} home`}>
+          <Crest className="h-14 w-auto" />
+          <span className="font-display text-lg md:text-xl leading-tight">{school.name}</span>
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex gap-10 text-lg font-semibold">
+        <div className="hidden md:flex gap-8 text-base font-semibold">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end className={linkClass}>
               {l.label}
@@ -65,6 +65,7 @@ function Navbar() {
         </div>
       )}
     </nav>
+    </>
   );
 }
 

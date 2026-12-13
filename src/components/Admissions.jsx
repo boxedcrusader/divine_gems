@@ -1,119 +1,97 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { Check, Phone } from "lucide-react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import PageHeader from "./PageHeader";
+import { school } from "../school";
 
 function Admission() {
   return (
     <>
       <Navbar />
+      <PageHeader title="Admission" photo="Pupils on their first day">
+        <p className="text-lg leading-relaxed mt-6 max-w-xl">
+          Admission is by entrance exam. The next one is on{" "}
+          <strong className="font-semibold text-yellow-200">{school.nextExam}</strong>.
+        </p>
+      </PageHeader>
 
-      {/* Hero Section with Background Image and Maroon Overlay */}
-      <div className="relative text-white text-center py-24 px-4">
-        {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center z-[-2]"
-          style={{
-            backgroundImage: "url('/nice_images/grad_pics.webp')",
-          }}
-        />
-        {/* Maroon Overlay */}
-        <div className="absolute inset-0 bg-maroon/60 z-[-1]" />
-
-        <h1 className="text-4xl md:text-6xl font-semibold drop-shadow-md">
-          Admission Process
-        </h1>
-        <hr className="border-t-4 border-yellow-200 w-36 mx-auto mt-4" />
-      </div>
-
-      {/* Content Section */}
-      <div className="bg-white text-maroon px-4 md:px-16 py-20 text-center">
-        <div className="max-w-6xl mx-auto space-y-16">
-          {/* Overview */}
-          <div className="space-y-6">
-            <h3 className="text-2xl font-bold">Overview</h3>
-            <p className="text-lg leading-relaxed">
-              Admission into Divine Gems Nursery and Primary School is through
-              an entrance examination. Interested applicants are required to
-              purchase and complete an application form. Walk-in entrance
-              examinations are also available.
-            </p>
-          </div>
-          <hr className="border-t-2 border-yellow-300 w-24 mx-auto" />
-
-          {/* Application Form */}
-          <div className="space-y-4">
-            <h3 className="text-2xl font-bold">Application Form</h3>
-            <ul className="list-disc list-inside text-lg inline-block text-left">
-              <li>Form cost: ₦5,000 (non-refundable)</li>
-              <li>Forms must be submitted on or before the exam day</li>
-              <li>Walk-in entrance exams are allowed</li>
-            </ul>
-          </div>
-          <hr className="border-t-2 border-yellow-300 w-24 mx-auto" />
-
-          {/* Admission Requirements */}
-          <div className="space-y-4">
-            <h3 className="text-2xl font-bold">Admission Requirements</h3>
-            <ul className="list-disc list-inside text-lg inline-block text-left">
-              <li>Completed application form</li>
-              <li>Two (2) passport photographs of the child</li>
-              <li>Birth certificate</li>
-              <li>Last academic result (for Primary/Secondary admission)</li>
-              <li>Valid ID card of parent/guardian</li>
-              <li>One passport photograph of parent/guardian</li>
-              <li>Writing materials</li>
-            </ul>
-          </div>
-          <hr className="border-t-2 border-yellow-300 w-24 mx-auto" />
-
-          {/* Entrance Exam */}
-          <div className="space-y-4">
-            <h3 className="text-2xl font-bold">Entrance Exam Scope</h3>
-            <ul className="list-disc list-inside text-lg inline-block text-left">
-              <li>
-                <strong>Mathematics:</strong> Arithmetic and Logical Reasoning
+      <main className="bg-white text-maroon">
+        {/* Four steps, in order */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+          <h2 className="font-display text-4xl md:text-5xl">How to apply</h2>
+          <ol className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+            {school.admissionSteps.map((s, i) => (
+              <li key={s.title} className="border-t-4 border-maroon pt-4">
+                <span className="font-display text-4xl text-maroon-muted" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3 className="font-semibold text-xl mt-2">{s.title}</h3>
+                <p className="mt-2 leading-relaxed text-maroon-muted">{s.desc}</p>
               </li>
-              <li>
-                <strong>English:</strong> Comprehension and Oral Proficiency
-              </li>
-            </ul>
-            <p className="text-lg leading-relaxed">
-              The exam is designed to assess each child’s academic strengths and
-              weaknesses to ensure proper class placement and support.
-            </p>
-          </div>
-          <hr className="border-t-2 border-yellow-300 w-24 mx-auto" />
+            ))}
+          </ol>
+        </section>
 
-          {/* Call to Action */}
-          <div className="pt-8">
-            <p className="text-xl font-medium">
-              For more information, please contact the school office or visit
-              during working hours.
-            </p>
+        <section className="bg-cream">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 md:gap-16">
             <div>
-              <Link
-                to={"/contact"}
-                className="inline-flex items-center gap-2 w-fit min-h-12 bg-maroon text-cream px-5 my-2 font-semibold rounded shadow hover:bg-maroon-hover active:translate-y-px transition-transform"
-              >
-                <svg
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    fill="currentColor"
-                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24c1.12.37 2.33.57 3.57.57c.55 0 1 .45 1 1V20c0 .55-.45 1-1 1c-9.39 0-17-7.61-17-17c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1c0 1.25.2 2.45.57 3.57c.11.35.03.74-.25 1.02z"
-                  />
-                </svg>
-                Contact the school
-              </Link>
+              <h2 className="font-display text-3xl md:text-4xl">What to bring</h2>
+              <ul className="mt-5 text-lg space-y-3">
+                <li className="flex gap-3">
+                  <Check size={22} className="shrink-0 mt-1" aria-hidden="true" />
+                  Your completed application form ({school.formPrice})
+                </li>
+                {school.requirements.map((r) => (
+                  <li key={r} className="flex gap-3">
+                    <Check size={22} className="shrink-0 mt-1" aria-hidden="true" />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl">What the exam covers</h2>
+              <dl className="mt-5 text-lg divide-y divide-maroon/20 border-y border-maroon/20">
+                {school.examScope.map((e) => (
+                  <div key={e.subject} className="py-3 grid grid-cols-[8rem_minmax(0,1fr)] gap-4">
+                    <dt className="font-semibold">{e.subject}</dt>
+                    <dd>{e.topics}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="text-lg leading-relaxed mt-5 max-w-prose">
+                The exam shows us where your child is, so we can place them in the right class. Nobody fails it.
+              </p>
             </div>
           </div>
+        </section>
+      </main>
+
+      {/* Next step */}
+      <section className="on-maroon bg-maroon text-cream border-t-2 border-yellow-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 flex flex-wrap items-center justify-between gap-6">
+          <p className="font-display text-2xl md:text-3xl max-w-2xl leading-snug">
+            Questions about admission? Call the school office, or visit on any school day.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={`tel:${school.phone.tel}`}
+              className="inline-flex items-center gap-2 min-h-12 bg-cream text-maroon px-6 font-semibold rounded hover:bg-yellow-200 active:translate-y-px transition-transform"
+            >
+              <Phone size={20} aria-hidden="true" />
+              Call the school
+            </a>
+            <Link
+              to="/contact"
+              className="inline-flex items-center min-h-12 border-2 border-cream px-6 font-semibold rounded hover:bg-cream/10 active:translate-y-px transition-transform"
+            >
+              Contact the school
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
 
       <Footer />
     </>
