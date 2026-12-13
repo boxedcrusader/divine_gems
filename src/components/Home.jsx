@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import Testimonials from "./Testimonials";
 import Address from "./Address";
 import Home_About from "./Home-About";
@@ -15,7 +15,7 @@ function Home() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url('/nice_images/lie_down.jpg')",
+            backgroundImage: "url('/nice_images/lie_down.webp')",
             zIndex: -1,
           }}
         ></div>

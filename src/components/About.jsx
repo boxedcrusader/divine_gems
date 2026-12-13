@@ -13,25 +13,25 @@ function About() {
         <div
           className="relative flex items-center justify-center px-4 md:px-16 py-28"
           style={{
-            backgroundImage: "url('/nice_images/class_in_playground.jpg')",
+            backgroundImage: "url('/nice_images/class_in_playground.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         >
           {/* Overlay */}
-          <div className="absolute inset-0 bg-[#360000]/70 z-0"></div>
+          <div className="absolute inset-0 bg-maroon/70 z-0"></div>
 
           {/* Content */}
-          <div className="relative z-10 text-center text-[#FFF9CA]">
-            <h2 className="text-5xl md:text-8xl">About us</h2>
+          <div className="relative z-10 text-center text-cream">
+            <h1 className="text-5xl md:text-8xl">About us</h1>
           </div>
         </div>
 
         {/* Intro Section */}
-        <div className="bg-white text-3xl text-[#360000] py-5 px-4 md:px-16">
+        <div className="bg-white text-3xl text-maroon py-5 px-4 md:px-16">
           {/* About Paragraph + Image */}
           <div className="flex flex-col md:flex-row items-center justify-center gap-8 py-16">
-            <div className="md:w-2/3 text-[#360000] text-lg leading-relaxed text-center md:text-left space-y-6">
+            <div className="md:w-2/3 text-maroon text-lg leading-relaxed text-center md:text-left space-y-6">
               {/* Heading Section */}
               <div className="text-center md:text-left">
                 <h3 className="text-3xl font-bold">Divine Gems School</h3>
@@ -49,8 +49,8 @@ function About() {
 
               {/* Message Paragraph */}
               <p className="text-base leading-relaxed mt-6">
-                At Divine Gems School, we're not just building a foundation for
-                learning – we're igniting a spark for life! As director, I'm
+                At Divine Gems School, we’re not just building a foundation for
+                learning – we’re igniting a spark for life! As director, I’m
                 thrilled to lead a team of passionate educators who share a
                 common vision: to empower students to shine. Our nurturing
                 environment, combined with academic rigour and moral guidance,
@@ -58,7 +58,7 @@ function About() {
                 external wins, our achievements speak for themselves. Join us on
                 this journey of discovery and growth. <br />
                 <br />
-                Let's unlock your child's full potential and shape the leaders
+                Let’s unlock your child’s full potential and shape the leaders
                 of tomorrow!
               </p>
               
@@ -69,7 +69,7 @@ function About() {
             <div className="md:w-1/3">
               <img
                 src="/profile.jpg"
-                alt="Director"
+                alt="Nic Uzor, Director of Divine Gems School"
                 className="w-full max-w-sm rounded-md shadow-md"
               />
             </div>
@@ -82,24 +82,24 @@ function About() {
         </div>
 
         {/* Vision Statement Section */}
-        <div className="bg-white text-3xl text-[#360000] py-16 px-4 md:px-16">
+        <div className="bg-white text-3xl text-maroon py-16 px-4 md:px-16">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             {/* Image Section */}
             <div className="md:w-1/2">
               <img
-                src="/nice_images/chess_club.jpg"
+                src="/nice_images/chess_club.webp"
                 alt="Chess Club"
                 className="w-full rounded-md shadow-md"
               />
             </div>
 
             {/* Text Section */}
-            <div className="md:w-1/2 text-center md:text-right">
+            <div className="md:w-1/2 text-left">
               <h3 className="font-semibold">Vision Statement</h3>
-              <div className="flex justify-center md:justify-end">
+              <div className="flex">
                 <hr className="border-t-4 border-yellow-200 w-36 mt-2 mb-4" />
               </div>
-              <p className="text-lg leading-relaxed">
+              <p className="text-lg leading-relaxed max-w-prose">
                 To provide education in a safe, warm, and supportive atmosphere
                 and to foster individuals' social, emotional, and academic
                 growth, we create an environment where every learner feels

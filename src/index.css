@@ -1,1 +1,47 @@
 @import "tailwindcss";
+
+/* The school's colours, named once so every component uses the same values. */
+@theme {
+  --color-maroon: #360000;
+  --color-maroon-hover: #4d1a1a;
+  --color-cream: #fff9ca;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* A visible focus ring on every background: maroon on light, cream on maroon. */
+:focus-visible {
+  outline: 3px solid var(--color-maroon);
+  outline-offset: 3px;
+}
+.on-maroon :focus-visible {
+  outline-color: var(--color-cream);
+}
+
+::selection {
+  background: var(--color-maroon);
+  color: var(--color-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
