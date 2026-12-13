@@ -2,18 +2,19 @@ import React, { useState } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import PageHeader from "./PageHeader";
-
-// The school's WhatsApp line. The old form had nowhere to send messages, so
-// "Send" only reloaded the page; it now opens WhatsApp with the message typed in.
-const WHATSAPP_NUMBER = "2347064156326";
+import PhotoSlot from "./PhotoSlot";
+import { school } from "../school";
 
 const fieldClass =
   "w-full p-3 border border-gray-500 rounded-md bg-white focus-visible:outline-3 focus-visible:outline-maroon aria-[invalid=true]:border-red-700";
+
+const linkClass = "underline underline-offset-4 inline-flex items-center min-h-11";
 
 function Contact() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState({});
+  const [sent, setSent] = useState(false);
 
   const check = (field, value) => {
     const text = field === "name" ? "Enter your name so the school knows who is writing." : "Write your message first.";
@@ -26,84 +27,58 @@ function Contact() {
     const okName = check("name", name);
     const okMessage = check("message", message);
     if (!okName || !okMessage) return;
-    const text = `Hello Divine Gems School, my name is ${name.trim()}.\n\n${message.trim()}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    // In the demo the number is fake, so show what would happen instead of opening WhatsApp.
+    if (school.demo) {
+      setSent(true);
+      return;
+    }
+    const text = `Hello ${school.name}, my name is ${name.trim()}.\n\n${message.trim()}`;
+    window.open(`https://wa.me/${school.whatsapp.number}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
 
   return (
     <>
       <Navbar />
-
-      <PageHeader
-        title="Contact us"
-        image="/nice_images/student_smilling.webp"
-        alt="A smiling pupil"
-        width="625"
-        height="875"
-      />
+      <PageHeader title="Contact us" photo="The school gate">
+        <p className="text-lg leading-relaxed mt-6 max-w-xl">{school.hours}. Visit on any school day.</p>
+      </PageHeader>
 
       <div className="bg-white text-maroon px-4 sm:px-6 py-16 md:py-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
           {/* Contact details come first on phones: most parents want to call or chat. */}
-          <div className="space-y-4 order-first md:order-last">
+          <div className="space-y-3 order-first md:order-last">
             <h2 className="font-display text-3xl md:text-4xl">Get in touch</h2>
             <p>
               <strong>Phone:</strong>{" "}
-              <a href="tel:+2348039339004" className="underline underline-offset-4 inline-flex items-center min-h-11">
-                +234 803 933 9004
+              <a href={`tel:${school.phone.tel}`} className={linkClass}>
+                {school.phone.display}
               </a>
             </p>
             <p>
-              <strong>WhatsApp line:</strong>{" "}
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                className="underline underline-offset-4 inline-flex items-center min-h-11"
-              >
-                +234 706 415 6326
+              <strong>WhatsApp:</strong>{" "}
+              <a href={`https://wa.me/${school.whatsapp.number}`} className={linkClass}>
+                {school.whatsapp.display}
               </a>
             </p>
             <p>
               <strong>Email:</strong>{" "}
-              <a
-                href="mailto:divinegemsschool@gmail.com"
-                className="underline underline-offset-4 inline-flex items-center min-h-11 break-all"
-              >
-                divinegemsschool@gmail.com
+              <a href={`mailto:${school.email}`} className={`${linkClass} break-all`}>
+                {school.email}
               </a>
             </p>
             <p>
-              <strong>Info desk:</strong>{" "}
-              <a
-                href="https://chat.whatsapp.com/IWdegKOk0z426qh8x0xIwN?mode=ac_t"
-                className="underline underline-offset-4 inline-flex items-center min-h-11"
-              >
-                Join the WhatsApp group
-              </a>
+              <strong>Address:</strong> {school.address}
             </p>
             <p>
-              <strong>Facebook:</strong>{" "}
-              <a
-                href="https://www.facebook.com/divinegemsschool"
-                className="underline underline-offset-4 inline-flex items-center min-h-11"
-              >
-                Divine Gems School page
-              </a>
+              <strong>Hours:</strong> {school.hours}. {school.afterSchool}.
             </p>
-            <p>
-              <strong>Address:</strong> 12, Ado-odo Street, Cement Bus-stop, Onilekere Ikeja Lagos
-            </p>
-            <iframe
-              title="Map showing Divine Gems Nursery and Primary School"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1984.3969789854144!2d3.3172123!3d6.6029221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b9116112c99c3%3A0x11851d0a5a38e8d!2sDivine%20Gems%20Nursery%20and%20Primary%20School!5e0!3m2!1sen!2sng!4v1713360543907!5m2!1sen!2sng"
-              className="w-full h-64 rounded-md shadow-md mt-2"
-              loading="lazy"
-            ></iframe>
+            <PhotoSlot label="Map to the school" className="aspect-[16/9] mt-4" />
           </div>
 
           <form className="space-y-6" onSubmit={send} noValidate>
             <div>
               <h2 className="font-display text-3xl md:text-4xl">Send a message</h2>
-              <p className="mt-2 text-gray-700">This opens WhatsApp with your message ready to send to the school.</p>
+              <p className="mt-2 text-maroon-muted">This opens WhatsApp with your message ready to send to the school.</p>
             </div>
             <div>
               <label htmlFor="name" className="block font-semibold mb-2">
@@ -152,6 +127,11 @@ function Contact() {
             >
               Send on WhatsApp
             </button>
+            {sent && (
+              <p role="status" className="border-2 border-dashed border-maroon/40 rounded p-4 bg-cream">
+                Demo: on a real school’s site, this opens WhatsApp with your message ready to send to the school.
+              </p>
+            )}
           </form>
         </div>
       </div>

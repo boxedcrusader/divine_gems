@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import Crest from "./Crest";
+import DemoBanner from "./DemoBanner";
+import { school } from "../school";
 
 const links = [
   { to: "/", label: "Home" },
@@ -20,21 +23,13 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
+    <>
+    <DemoBanner />
     <nav className="on-maroon sticky top-0 z-50 bg-maroon text-cream border-b-2 border-b-yellow-200" aria-label="Main">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 h-20 gap-12">
-        <Link to="/" className="inline-flex items-center gap-3" aria-label="Divine Gems School home">
-          <img
-            src="/logo.jpg"
-            alt=""
-            width="493"
-            height="652"
-            className="h-14 md:h-16 w-auto object-contain rounded-lg"
-          />
-          <span className="font-display text-lg md:text-xl leading-tight">
-            Divine Gems
-            <br />
-            School
-          </span>
+        <Link to="/" className="inline-flex items-center gap-3" aria-label={`${school.name} home`}>
+          <Crest className="h-14 w-auto" />
+          <span className="font-display text-lg md:text-xl leading-tight">{school.name}</span>
         </Link>
 
         {/* Desktop links */}
@@ -70,6 +65,7 @@ function Navbar() {
         </div>
       )}
     </nav>
+    </>
   );
 }
 
