@@ -22,6 +22,13 @@ function Contact() {
     return Boolean(value.trim());
   };
 
+  // Clear a field's error as soon as the parent types, so the layout doesn't shift
+  // under their finger when they tap Send.
+  const edit = (field, setter) => (e) => {
+    setter(e.target.value);
+    if (errors[field] && e.target.value.trim()) setErrors((er) => ({ ...er, [field]: "" }));
+  };
+
   const send = (event) => {
     event.preventDefault();
     const okName = check("name", name);
@@ -89,7 +96,7 @@ function Contact() {
                 type="text"
                 autoComplete="name"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={edit("name", setName)}
                 onBlur={() => name && check("name", name)}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "name-error" : undefined}
@@ -109,7 +116,7 @@ function Contact() {
                 id="message"
                 rows="5"
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={edit("message", setMessage)}
                 onBlur={() => message && check("message", message)}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
