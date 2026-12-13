@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Phone } from "lucide-react";
 import Tartan from "./Tartan";
-import Crest from "./Crest";
+import BlazerPocket from "./BlazerPocket";
 import { school } from "../school";
 
 function Join() {
@@ -30,7 +30,7 @@ function Join() {
             </a>
           </div>
         </div>
-        <Crest className="w-48 md:w-full max-w-xs mx-auto" title={`${school.name} crest`} />
+        <BlazerPocket label={`${school.name} crest`} />
       </div>
       <Tartan />
     </section>

@@ -135,7 +135,7 @@ function Contact() {
               Send on WhatsApp
             </button>
             {sent && (
-              <p role="status" className="border-2 border-dashed border-maroon/40 rounded p-4 bg-cream">
+              <p role="status" className="drop-in border-2 border-dashed border-maroon/40 rounded p-4 bg-cream">
                 Demo: on a real school’s site, this opens WhatsApp with your message ready to send to the school.
               </p>
             )}

@@ -56,7 +56,7 @@ function Navbar() {
 
       {/* Mobile menu */}
       {isOpen && (
-        <div id="mobile-menu" className="md:hidden px-4 pb-4 flex flex-col text-lg font-semibold divide-y-2 divide-yellow-200">
+        <div id="mobile-menu" className="drop-in md:hidden px-4 pb-4 flex flex-col text-lg font-semibold divide-y-2 divide-yellow-200">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end className={linkClass} onClick={() => setIsOpen(false)}>
               {l.label}
