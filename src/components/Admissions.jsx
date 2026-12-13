@@ -14,20 +14,20 @@ function Admission() {
         <div
           className="absolute inset-0 bg-cover bg-center z-[-2]"
           style={{
-            backgroundImage: "url('/nice_images/grad_pics.jpg')",
+            backgroundImage: "url('/nice_images/grad_pics.webp')",
           }}
         />
         {/* Maroon Overlay */}
-        <div className="absolute inset-0 bg-[#360000]/60 z-[-1]" />
+        <div className="absolute inset-0 bg-maroon/60 z-[-1]" />
 
-        <h2 className="text-4xl md:text-6xl font-semibold drop-shadow-md">
+        <h1 className="text-4xl md:text-6xl font-semibold drop-shadow-md">
           Admission Process
-        </h2>
+        </h1>
         <hr className="border-t-4 border-yellow-200 w-36 mx-auto mt-4" />
       </div>
 
       {/* Content Section */}
-      <div className="bg-white text-[#360000] px-4 md:px-16 py-20 text-center">
+      <div className="bg-white text-maroon px-4 md:px-16 py-20 text-center">
         <div className="max-w-6xl mx-auto space-y-16">
           {/* Overview */}
           <div className="space-y-6">
@@ -79,7 +79,7 @@ function Admission() {
               </li>
             </ul>
             <p className="text-lg leading-relaxed">
-              The exam is designed to assess each child's academic strengths and
+              The exam is designed to assess each child’s academic strengths and
               weaknesses to ensure proper class placement and support.
             </p>
           </div>
@@ -94,9 +94,10 @@ function Admission() {
             <div>
               <Link
                 to={"/contact"}
-                className="inline-flex items-center gap-2 w-fit bg-[#360000] text-[#FFF9CA] px-4 py-2 my-2 font-semibold rounded shadow"
+                className="inline-flex items-center gap-2 w-fit min-h-12 bg-maroon text-cream px-5 my-2 font-semibold rounded shadow hover:bg-maroon-hover active:translate-y-px transition-transform"
               >
                 <svg
+                  aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
                   height="24"
@@ -107,7 +108,7 @@ function Admission() {
                     d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24c1.12.37 2.33.57 3.57.57c.55 0 1 .45 1 1V20c0 .55-.45 1-1 1c-9.39 0-17-7.61-17-17c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1c0 1.25.2 2.45.57 3.57c.11.35.03.74-.25 1.02z"
                   />
                 </svg>
-                Contact
+                Contact the school
               </Link>
             </div>
           </div>

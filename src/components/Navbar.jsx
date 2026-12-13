@@ -1,76 +1,67 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/admission", label: "Admission" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/contact", label: "Contact" },
+];
+
+// NavLink sets aria-current="page" on the active link; the underline marks it visually too.
+const linkClass = ({ isActive }) =>
+  `inline-flex items-center min-h-11 underline-offset-8 decoration-2 decoration-yellow-200 hover:underline ${
+    isActive ? "underline" : ""
+  }`;
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav
-      className="sticky top-0 border-b-4 border-b-yellow-200 z-50"
-      style={{ backgroundColor: "#360000" }}
-    >
+    <nav className="on-maroon sticky top-0 z-50 bg-maroon text-cream border-b-4 border-b-yellow-200" aria-label="Main">
       <div className="flex items-center justify-between px-4 sm:px-6 md:px-8 h-20 gap-12 md:gap-20">
-        {/* Logo */}
-        <div className="flex items-center gap-4">
-          <Link to={"/"}>
-            <img
+        <Link to="/" className="inline-flex items-center">
+          <img
             src="/logo.jpg"
-            alt="logo"
-            className="h-16 md:h-20 w-auto object-contain mr-4 rounded-xl"
+            alt="Divine Gems School home"
+            width="493"
+            height="652"
+            className="h-16 md:h-20 w-auto object-contain rounded-xl"
           />
-          </Link>
+        </Link>
+
+        {/* Desktop links */}
+        <div className="hidden md:flex gap-10 text-lg font-semibold">
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} end className={linkClass}>
+              {l.label}
+            </NavLink>
+          ))}
         </div>
 
-        {/* Nav links for desktop */}
-        <div
-          className="hidden md:flex space-x-10 text-lg font-semibold"
-          style={{ color: "#FFF9CA" }}
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          className="md:hidden inline-flex items-center justify-center w-12 h-12 -mr-2 cursor-pointer"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
         >
-          <Link to="/">Home</Link>
-          <Link to="/about">About</Link>
-          <Link to="/admission">Admission</Link>
-          <Link to="/gallery">Gallery</Link>
-          <Link to="/contact">Contact</Link>
-        </div>
-
-        {/* Hamburger menu for mobile */}
-        <div className="md:hidden">
-          <button onClick={() => setIsOpen(!isOpen)} aria-label="Toggle Menu">
-            {isOpen ? (
-              <X size={32} color="#FFF9CA" />
-            ) : (
-              <Menu size={32} color="#FFF9CA" />
-            )}
-          </button>
-        </div>
+          {isOpen ? <X size={32} aria-hidden="true" /> : <Menu size={32} aria-hidden="true" />}
+        </button>
       </div>
 
-      {/* Dropdown menu for mobile */}
+      {/* Mobile menu */}
       {isOpen && (
-        <div
-          className="md:hidden px-4 pb-4 flex flex-col gap-3 text-lg font-semibold"
-          style={{ color: "#FFF9CA" }}
-        >
-          <Link to="/" onClick={() => setIsOpen(false)}>
-            Home
-          </Link>
-          <hr className="border-t-2 border-yellow-200" />
-          <Link to="/about" onClick={() => setIsOpen(false)}>
-            About
-          </Link>
-          <hr className="border-t-2 border-yellow-200" />
-          <Link to="/admission" onClick={() => setIsOpen(false)}>
-            Admission
-          </Link>
-          <hr className="border-t-2 border-yellow-200" />
-          <Link to="/gallery" onClick={() => setIsOpen(false)}>
-            Gallery
-          </Link>
-          <hr className="border-t-2 border-yellow-200" />
-          <Link to="/contact" onClick={() => setIsOpen(false)}>
-            Contact
-          </Link>
+        <div id="mobile-menu" className="md:hidden px-4 pb-4 flex flex-col text-lg font-semibold divide-y-2 divide-yellow-200">
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} end className={linkClass} onClick={() => setIsOpen(false)}>
+              {l.label}
+            </NavLink>
+          ))}
         </div>
       )}
     </nav>
