@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import PageHeader from "./PageHeader";
 
 // The school's WhatsApp line. The old form had nowhere to send messages, so
 // "Send" only reloaded the page; it now opens WhatsApp with the message typed in.
@@ -33,21 +34,19 @@ function Contact() {
     <>
       <Navbar />
 
-      <div className="relative text-white text-center py-24 px-4">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/nice_images/student_smilling.webp')", zIndex: -2 }}
-        />
-        <div className="absolute inset-0 bg-maroon/70 z-[-1]" />
-        <h1 className="text-4xl md:text-6xl font-semibold drop-shadow-md">Contact Us</h1>
-        <hr className="border-t-4 border-yellow-200 w-36 mx-auto mt-4" />
-      </div>
+      <PageHeader
+        title="Contact us"
+        image="/nice_images/student_smilling.webp"
+        alt="A smiling pupil"
+        width="625"
+        height="875"
+      />
 
-      <div className="bg-white text-maroon px-4 md:px-16 py-20">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+      <div className="bg-white text-maroon px-4 sm:px-6 py-16 md:py-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
           {/* Contact details come first on phones: most parents want to call or chat. */}
           <div className="space-y-4 order-first md:order-last">
-            <h2 className="text-2xl font-bold">Get in Touch</h2>
+            <h2 className="font-display text-3xl md:text-4xl">Get in touch</h2>
             <p>
               <strong>Phone:</strong>{" "}
               <a href="tel:+2348039339004" className="underline underline-offset-4 inline-flex items-center min-h-11">
@@ -103,7 +102,7 @@ function Contact() {
 
           <form className="space-y-6" onSubmit={send} noValidate>
             <div>
-              <h2 className="text-2xl font-bold">Send a Message</h2>
+              <h2 className="font-display text-3xl md:text-4xl">Send a message</h2>
               <p className="mt-2 text-gray-700">This opens WhatsApp with your message ready to send to the school.</p>
             </div>
             <div>

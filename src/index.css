@@ -4,7 +4,11 @@
 @theme {
   --color-maroon: #360000;
   --color-maroon-hover: #4d1a1a;
+  --color-maroon-muted: #6b3a3a;
   --color-cream: #fff9ca;
+  /* Young Serif: a warm, chunky serif like a painted school signboard. Figtree: clear on cheap phone screens. */
+  --font-display: "Young Serif", Georgia, serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
 }
 
 html,

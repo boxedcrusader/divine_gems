@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
     "@tailwindcss/vite": "^4.1.11",
     "lucide-react": "^0.530.0",
     "react": "^19.1.0",

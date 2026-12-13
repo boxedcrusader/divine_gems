@@ -11,20 +11,13 @@ function Home() {
   return (
     <>
       <Navbar />
-      <div className="relative">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url('/nice_images/lie_down.webp')",
-            zIndex: -1,
-          }}
-        ></div>
+      <main>
         <Join />
-      </div>
-      <Home_About />
-      <Core_Values />
-      <Address />
-      <Testimonials />
+        <Home_About />
+        <Core_Values />
+        <Address />
+        <Testimonials />
+      </main>
       <Footer />
     </>
   );

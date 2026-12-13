@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
+import Tartan from "./Tartan";
 
 const quickLinks = [
   { to: "/", label: "Home" },
@@ -16,17 +17,19 @@ function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="on-maroon bg-maroon text-cream px-6 py-10">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer className="on-maroon bg-maroon text-cream">
+      <Tartan />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
-          <h2 className="text-lg font-semibold mb-2">Divine Gems School</h2>
+          <h2 className="font-display text-2xl mb-2">Divine Gems School</h2>
+          <p className="font-display text-yellow-200 mb-3">Show us the light</p>
           <p className="text-sm leading-relaxed">
             Building confident, disciplined, and self-reliant learners in a nurturing academic environment.
           </p>
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold mb-2">Quick Links</h2>
+          <h2 className="font-display text-xl mb-2">Quick links</h2>
           <ul className="text-sm">
             {quickLinks.map((l) => (
               <li key={l.to}>
@@ -39,7 +42,7 @@ function Footer() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold mb-2">Contact</h2>
+          <h2 className="font-display text-xl mb-2">Contact</h2>
           <ul className="text-sm">
             <li className="flex gap-2 py-2">
               <MapPin size={18} className="shrink-0 mt-0.5" aria-hidden="true" />
@@ -67,7 +70,7 @@ function Footer() {
         </div>
       </div>
 
-      <div className="text-center border-t border-yellow-200 mt-10 pt-4 text-sm opacity-75">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-center border-t border-yellow-200/40 mt-10 pt-4 text-sm">
         © {year} Divine Gems School. All rights reserved.
         <div className="text-xs mt-2">
           Developed by{" "}

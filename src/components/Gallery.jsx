@@ -1,119 +1,151 @@
 import React from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import PageHeader from "./PageHeader";
 
 function Gallery() {
   return (
     <>
       <Navbar />
 
-      <div className="bg-white text-maroon px-4 md:px-16 py-20 text-center">
-        {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-6xl font-semibold">Gallery</h1>
-          <hr className="border-t-4 border-yellow-200 w-36 mx-auto mt-4" />
-        </div>
-
+      <PageHeader title="Gallery" />
+      <main className="bg-white text-maroon px-4 sm:px-6 py-16">
         {/* Image Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-7xl mx-auto">
-          <img
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10 max-w-6xl mx-auto">
+          <figure>
+            <img
             src="/nice_images/grad_pics.webp"
-            alt="Pupils in graduation gowns"
+            alt=""
             width="1280"
             height="914"
             fetchPriority="high"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">Pupils in graduation gowns</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/chess_club.webp"
-            alt="Chess club"
+            alt=""
             width="1280"
             height="914"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">Chess club</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/look_up.webp"
-            alt="Pupils looking up at the camera"
+            alt=""
             width="875"
             height="625"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">Pupils looking up at the camera</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/3_kids_at_playground.webp"
-            alt="Three pupils at the playground"
+            alt=""
             width="718"
             height="1080"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">Three pupils at the playground</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/music_class.webp"
-            alt="Music class"
+            alt=""
             width="810"
             height="990"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">Music class</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/class_in_playground.webp"
-            alt="A class outdoors on the playground"
+            alt=""
             width="625"
             height="875"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">A class outdoors on the playground</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/lie_down.webp"
-            alt="Pupils lying in a circle on the playground"
+            alt=""
             width="1080"
             height="718"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">Pupils lying in a circle on the playground</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/red_cross.webp"
-            alt="Red Cross activity"
+            alt=""
             width="1156"
             height="770"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">Red Cross activity</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/science_club.webp"
-            alt="Science club"
+            alt=""
             width="1156"
             height="778"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">Science club</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/student_smilling.webp"
-            alt="A smiling pupil"
+            alt=""
             width="625"
             height="875"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">A smiling pupil</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/student_smilling_2.webp"
-            alt="A smiling pupil in a graduation cap"
+            alt=""
             width="914"
             height="1280"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
-          <img
+            <figcaption className="mt-3 font-semibold">A smiling pupil in a graduation cap</figcaption>
+          </figure>
+          <figure>
+            <img
             src="/nice_images/student_walking.webp"
-            alt="A pupil walking to class"
+            alt=""
             width="625"
             height="875"
             loading="lazy"
-            className="rounded-lg shadow-md w-full aspect-[4/3] object-cover"
+            className="rounded w-full aspect-[4/3] object-cover"
           />
+            <figcaption className="mt-3 font-semibold">A pupil walking to class</figcaption>
+          </figure>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </>

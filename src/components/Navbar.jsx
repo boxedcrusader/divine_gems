@@ -20,20 +20,25 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="on-maroon sticky top-0 z-50 bg-maroon text-cream border-b-4 border-b-yellow-200" aria-label="Main">
-      <div className="flex items-center justify-between px-4 sm:px-6 md:px-8 h-20 gap-12 md:gap-20">
-        <Link to="/" className="inline-flex items-center">
+    <nav className="on-maroon sticky top-0 z-50 bg-maroon text-cream border-b-2 border-b-yellow-200" aria-label="Main">
+      <div className="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 h-20 gap-12">
+        <Link to="/" className="inline-flex items-center gap-3" aria-label="Divine Gems School home">
           <img
             src="/logo.jpg"
-            alt="Divine Gems School home"
+            alt=""
             width="493"
             height="652"
-            className="h-16 md:h-20 w-auto object-contain rounded-xl"
+            className="h-14 md:h-16 w-auto object-contain rounded-lg"
           />
+          <span className="font-display text-lg md:text-xl leading-tight">
+            Divine Gems
+            <br />
+            School
+          </span>
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex gap-10 text-lg font-semibold">
+        <div className="hidden md:flex gap-8 text-base font-semibold">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end className={linkClass}>
               {l.label}
