@@ -6,13 +6,10 @@ import Core_Values from "./Core-Values";
 import Join from "./Join";
 import KeyFacts from "./KeyFacts";
 import Classes from "./Classes";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
 
 function Home() {
   return (
     <>
-      <Navbar />
       <main>
         <Join />
         <KeyFacts />
@@ -22,7 +19,6 @@ function Home() {
         <Address />
         <Testimonials />
       </main>
-      <Footer />
     </>
   );
 }

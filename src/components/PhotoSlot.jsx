@@ -1,11 +1,15 @@
 import React, { useId } from "react";
+import { motion } from "motion/react";
 
 // A marked stand-in where a school's own photo goes. Hatching means "to be
-// filled in", so it never passes for a real photo.
-function PhotoSlot({ label, className = "aspect-[4/3]" }) {
+// filled in", so it never passes for a real photo. `variants` and `custom`
+// let a <Reveal> around it pin it into place (see ../motion).
+function PhotoSlot({ label, className = "aspect-[4/3]", variants, custom }) {
   const id = useId();
   return (
-    <div
+    <motion.div
+      variants={variants}
+      custom={custom}
       role="img"
       aria-label={`Placeholder for a photo: ${label}`}
       className={`relative w-full overflow-hidden rounded border-2 border-dashed border-maroon/40 bg-cream ${className}`}
@@ -22,7 +26,7 @@ function PhotoSlot({ label, className = "aspect-[4/3]" }) {
         <span className="text-sm">Photo</span>
         <span className="font-display text-xl leading-tight">{label}</span>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

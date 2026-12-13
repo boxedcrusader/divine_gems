@@ -41,23 +41,189 @@ p {
   color: var(--color-cream);
 }
 
-/* Motion: each one shows something happening, uses transform and opacity only,
-   moves 14px at most, and never loops. */
+/* Buttons: one shape, three colourways. They lift on hover and press down on tap. */
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 min-h-12 px-6 font-semibold rounded cursor-pointer;
+    transition: transform 180ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-cream {
+    @apply bg-cream text-maroon hover:bg-yellow-200;
+  }
+  .btn-outline {
+    @apply border-2 border-cream hover:bg-cream/10;
+  }
+  .btn-maroon {
+    @apply bg-maroon text-cream hover:bg-maroon-hover;
+  }
+}
+
+/* Motion. Bashir asked for it to go all out, so the house limit of one moment
+   is lifted here. What still holds: transform and opacity only, nothing loops
+   or plays for more than a few seconds on its own, and every bit of it is off
+   under prefers-reduced-motion (the rule at the end of this file).
+   --d is set by the page wrapper: 0s on first load, or the time the curtain
+   takes to lift after moving between pages, so the entrance isn't hidden. */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-back: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+/* Words and lines that enter when a page opens */
+.rise-word {
+  animation: rise-word 750ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0s) + var(--delay, 0s));
+}
+@keyframes rise-word {
+  from { transform: translateY(110%); }
+}
+.fade-up {
+  animation: fade-up 650ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0s) + var(--delay, 0s));
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+}
+.slide-in {
+  animation: slide-in 800ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0s) + var(--delay, 0s));
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(48px) rotate(2deg); }
+}
+
+/* Hero, in order: the pocket arrives, the warp threads are laid down, the weft
+   threads cross them, the pocket is stitched round, the badge is pressed on,
+   the book opens, the sun rises and the rays burst, the letters settle. */
+/* Until the pocket is in view, its whole sequence waits at the start */
+.pocket-stage:not(.play),
+.pocket-stage:not(.play) * {
+  animation-play-state: paused;
+}
+.pocket-in {
+  animation: pocket-in 600ms var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+}
 @keyframes pocket-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+}
+.weave-warp {
+  animation: weave-warp 750ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(var(--d, 0s) + 0.2s);
+}
+@keyframes weave-warp {
+  from { transform: translateY(-100%); }
+}
+.weave-weft {
+  animation: weave-weft 750ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(var(--d, 0s) + 0.55s);
+}
+@keyframes weave-weft {
+  from { transform: translateX(-100%); }
+}
+.stitch {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stitch 160ms ease-out both;
+  animation-delay: calc(var(--d, 0s) + 1.1s + var(--i) * 6ms);
+}
+@keyframes stitch {
+  from { opacity: 0; transform: scale(0.2); }
+}
+.badge-in {
+  transform-origin: 50% 0;
+  animation: badge-in 700ms var(--ease-back) both;
+  animation-delay: calc(var(--d, 0s) + 1.2s);
 }
 @keyframes badge-in {
-  from { opacity: 0; transform: translateY(-14px) rotate(-5deg) scale(0.96); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(-56px) rotate(-10deg) scale(1.12); }
+  40% { opacity: 1; }
 }
+.crest-page-l,
+.crest-page-r {
+  transform-box: fill-box;
+  animation: page-open 500ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0s) + 1.65s);
+}
+.crest-page-l { transform-origin: right center; }
+.crest-page-r { transform-origin: left center; }
+@keyframes page-open {
+  from { transform: scaleX(0); }
+}
+.crest-sun {
+  animation: sun-rise 700ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0s) + 1.95s);
+}
+@keyframes sun-rise {
+  from { opacity: 0; transform: translateY(40px); }
+  30% { opacity: 1; }
+}
+.crest-ray {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ray-burst 420ms var(--ease-back) both;
+  animation-delay: calc(var(--d, 0s) + 2.35s + var(--i) * 70ms);
+}
+@keyframes ray-burst {
+  from { opacity: 0; transform: scale(0); }
+}
+.crest-letters {
+  animation: fade-up-small 500ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0s) + 2.5s);
+}
+@keyframes fade-up-small {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* The phone icon rings once when the call button is hovered */
+.group:hover .ring-on-hover {
+  animation: ring 650ms ease-in-out;
+}
+@keyframes ring {
+  15%, 45%, 75% { transform: rotate(-14deg); }
+  30%, 60% { transform: rotate(14deg); }
+  90% { transform: none; }
+}
+
+/* Cards and photos lift a little under a mouse (not on touch, where hover sticks) */
+.lift {
+  transition: transform 300ms var(--ease-out);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-6px) rotate(-0.6deg);
+  }
+}
+
+/* Nav links draw a faint line under themselves on hover; the active page's
+   solid mark is a separate element that slides between links (Navbar.jsx). */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.375rem;
+  height: 2px;
+  background: color-mix(in oklab, var(--color-yellow-200) 50%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms var(--ease-out);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.drop-in { animation: drop-in 220ms var(--ease-out) both; }
 @keyframes drop-in {
   from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: none; }
 }
-.pocket-in { animation: pocket-in 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.badge-in { animation: badge-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms both; transform-origin: 50% 0; }
-.drop-in { animation: drop-in 200ms ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
