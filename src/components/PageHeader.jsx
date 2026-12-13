@@ -1,8 +1,11 @@
 import React from "react";
 import Tartan from "./Tartan";
 import PhotoSlot from "./PhotoSlot";
+import RiseWords from "./RiseWords";
 
 // Inner page header: solid maroon, the title, and a photo slot beside it.
+// When the page opens the title's words rise, the text follows and the photo
+// slides in from the side.
 function PageHeader({ title, photo, children }) {
   return (
     <header className="on-maroon bg-maroon text-cream">
@@ -12,10 +15,18 @@ function PageHeader({ title, photo, children }) {
         }`}
       >
         <div>
-          <h1 className="font-display text-5xl md:text-7xl leading-[1.05]">{title}</h1>
-          {children}
+          <h1 className="font-display text-5xl md:text-7xl leading-[1.05]">
+            <RiseWords text={title} delay={0.05} step={0.1} />
+          </h1>
+          <div className="fade-up" style={{ "--delay": "0.35s" }}>
+            {children}
+          </div>
         </div>
-        {photo && <PhotoSlot label={photo} />}
+        {photo && (
+          <div className="slide-in" style={{ "--delay": "0.25s" }}>
+            <PhotoSlot label={photo} />
+          </div>
+        )}
       </div>
       <Tartan />
     </header>

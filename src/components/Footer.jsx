@@ -1,7 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
+import { motion } from "motion/react";
 import Tartan from "./Tartan";
+import { Reveal } from "./Reveal";
+import { rise } from "../motion";
 import { school, builder } from "../school";
 
 const quickLinks = [
@@ -19,15 +22,15 @@ function Footer() {
 
   return (
     <footer className="on-maroon bg-maroon text-cream">
-      <Tartan />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div>
+      <Tartan direction={-1} />
+      <Reveal stagger={0.12} className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <motion.div variants={rise}>
           <h2 className="font-display text-2xl mb-2">{school.name}</h2>
           <p className="font-display text-yellow-200 mb-3">{school.motto}</p>
           <p className="text-sm leading-relaxed">Nursery and primary school in {school.area}.</p>
-        </div>
+        </motion.div>
 
-        <div>
+        <motion.div variants={rise}>
           <h2 className="font-display text-xl mb-2">Quick links</h2>
           <ul className="text-sm">
             {quickLinks.map((l) => (
@@ -38,9 +41,9 @@ function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </motion.div>
 
-        <div>
+        <motion.div variants={rise}>
           <h2 className="font-display text-xl mb-2">Contact</h2>
           <ul className="text-sm">
             <li className="flex gap-2 py-2">
@@ -70,8 +73,8 @@ function Footer() {
               </a>
             </li>
           </ul>
-        </div>
-      </div>
+        </motion.div>
+      </Reveal>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-center border-t border-yellow-200/40 mt-10 pt-4 text-sm">
         © {year} {school.name}. A demo website.

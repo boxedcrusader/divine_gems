@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+import { motion } from "motion/react";
 import PageHeader from "./PageHeader";
+import { Reveal } from "./Reveal";
+import { pin, rise } from "../motion";
 import PhotoSlot from "./PhotoSlot";
 import { school } from "../school";
 
@@ -45,7 +46,6 @@ function Contact() {
 
   return (
     <>
-      <Navbar />
       <PageHeader title="Contact us" photo="The school gate">
         <p className="text-lg leading-relaxed mt-6 max-w-xl">{school.hours}. Visit on any school day.</p>
       </PageHeader>
@@ -53,41 +53,41 @@ function Contact() {
       <div className="bg-white text-maroon px-4 sm:px-6 py-16 md:py-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
           {/* Contact details come first on phones: most parents want to call or chat. */}
-          <div className="space-y-3 order-first md:order-last">
-            <h2 className="font-display text-3xl md:text-4xl">Get in touch</h2>
-            <p>
+          <Reveal stagger={0.08} className="space-y-3 order-first md:order-last">
+            <motion.h2 variants={rise} className="font-display text-3xl md:text-4xl">Get in touch</motion.h2>
+            <motion.p variants={rise}>
               <strong>Phone:</strong>{" "}
               <a href={`tel:${school.phone.tel}`} className={linkClass}>
                 {school.phone.display}
               </a>
-            </p>
-            <p>
+            </motion.p>
+            <motion.p variants={rise}>
               <strong>WhatsApp:</strong>{" "}
               <a href={`https://wa.me/${school.whatsapp.number}`} className={linkClass}>
                 {school.whatsapp.display}
               </a>
-            </p>
-            <p>
+            </motion.p>
+            <motion.p variants={rise}>
               <strong>Email:</strong>{" "}
               <a href={`mailto:${school.email}`} className={`${linkClass} break-all`}>
                 {school.email}
               </a>
-            </p>
-            <p>
+            </motion.p>
+            <motion.p variants={rise}>
               <strong>Address:</strong> {school.address}
-            </p>
-            <p>
+            </motion.p>
+            <motion.p variants={rise}>
               <strong>Hours:</strong> {school.hours}. {school.afterSchool}.
-            </p>
-            <PhotoSlot label="Map to the school" className="aspect-[16/9] mt-4" />
-          </div>
+            </motion.p>
+            <PhotoSlot label="Map to the school" className="aspect-[16/9] mt-4" variants={pin} custom={1} />
+          </Reveal>
 
-          <form className="space-y-6" onSubmit={send} noValidate>
-            <div>
+          <Reveal as="form" stagger={0.1} className="space-y-6" onSubmit={send} noValidate>
+            <motion.div variants={rise}>
               <h2 className="font-display text-3xl md:text-4xl">Send a message</h2>
               <p className="mt-2 text-maroon-muted">This opens WhatsApp with your message ready to send to the school.</p>
-            </div>
-            <div>
+            </motion.div>
+            <motion.div variants={rise}>
               <label htmlFor="name" className="block font-semibold mb-2">
                 Your name
               </label>
@@ -107,8 +107,8 @@ function Contact() {
                   {errors.name}
                 </p>
               )}
-            </div>
-            <div>
+            </motion.div>
+            <motion.div variants={rise}>
               <label htmlFor="message" className="block font-semibold mb-2">
                 Your message
               </label>
@@ -127,23 +127,23 @@ function Contact() {
                   {errors.message}
                 </p>
               )}
-            </div>
+            </motion.div>
+            <motion.div variants={rise}>
             <button
               type="submit"
-              className="min-h-12 bg-maroon text-cream px-6 rounded shadow-md hover:bg-maroon-hover active:translate-y-px transition-transform cursor-pointer"
+              className="btn btn-maroon"
             >
               Send on WhatsApp
             </button>
+            </motion.div>
             {sent && (
-              <p role="status" className="border-2 border-dashed border-maroon/40 rounded p-4 bg-cream">
+              <p role="status" className="drop-in border-2 border-dashed border-maroon/40 rounded p-4 bg-cream">
                 Demo: on a real school’s site, this opens WhatsApp with your message ready to send to the school.
               </p>
             )}
-          </form>
+          </Reveal>
         </div>
       </div>
-
-      <Footer />
     </>
   );
 }
